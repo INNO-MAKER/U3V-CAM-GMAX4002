@@ -6,7 +6,7 @@ Models: **U3V-CAM-GMAX4002-C** (color) and **U3V-CAM-GMAX4002-M** (monochrome).
 
 | Date | Version | Description |
 |---|---|---|
-| 2026/11/30 | 1.0 | First release |
+| 2026/11/30 | 1.1 | Added Windows SDK software description |
 
 > [www.inno-maker.com](https://www.inno-maker.com/) · [INNO-MAKER on GitHub](https://github.com/INNO-MAKER) · sales@inno-maker.com · support@inno-maker.com
 
@@ -19,8 +19,9 @@ Models: **U3V-CAM-GMAX4002-C** (color) and **U3V-CAM-GMAX4002-M** (monochrome).
 5. [Pleora eBus Player](#5-pleora-ebus-player)
 6. [Key Function Operation Guide](#6-key-function-operation-guide)
 7. [Aravis](#7-aravis)
-8. [Packing List](#8-packing-list)
-9. [Download](#9-download)
+8. [Software Description](#8-software-description)
+9. [Packing List](#9-packing-list)
+10. [Download](#10-download)
 
 ## 1. Product Overview
 
@@ -492,11 +493,32 @@ arv-viewer-0.8
 
 ---
 
-## 8. Packing List
+## 8. Software Description
 
-## 9. Download
+### 8.1 INNO-MAKER U3V SDK for Windows
 
-### 9.1 Software
+The [INNO-MAKER U3V SDK](https://github.com/INNO-MAKER/u3v-cam-imx296/tree/main/InnoMaker_SDK) is shared across INNO-MAKER U3V cameras. Version 2.3.2 is provided for Windows 10/11 x64 in two packages:
+
+| Package | Contents |
+|---|---|
+| `u3v-sdk-2.3.2-windows-x64.zip` | C/C++ SDK, `u3v_viewer.exe`, `u3v_cam.dll`, headers, import library and capture examples |
+| `u3v-sdk-2.3.2-python-windows-x64.zip` | Python 3.8+ `u3v_cam` package for Windows, with capture and viewer examples |
+
+Both packages use the same native camera library. The SDK supports camera discovery, image acquisition, ROI, exposure, gain and trigger control. Use the GMAX4002 node values in [Chapter 2](#2-ebus-player-node-map--genicam-parameters) and the trigger information in [Chapter 3](#3-trigger--strobe-timing) when configuring this camera.
+
+### 8.2 Installation and Documentation
+
+1. Download and extract the package for your development environment from the [shared SDK directory](https://github.com/INNO-MAKER/u3v-cam-imx296/tree/main/InnoMaker_SDK).
+2. For the C/C++ package, follow `WINUSB_DRIVER_INSTALL.md` to install the bundled WinUSB driver, then launch `bin\u3v_viewer.exe` or run an example in `examples/`.
+3. For the Python package, run `install_deps.bat` in the extracted directory, then use `run_basic_capture.bat` or `run_viewer.bat`.
+
+See the shared SDK's [delivery overview](https://github.com/INNO-MAKER/u3v-cam-imx296/blob/main/InnoMaker_SDK/DELIVERY_OVERVIEW.md) and [DLL usage guide](https://github.com/INNO-MAKER/u3v-cam-imx296/blob/main/InnoMaker_SDK/DLL_USAGE.md) for the API and deployment details.
+
+## 9. Packing List
+
+## 10. Download
+
+### 10.1 Software
 
 - [Pleora eBUS and Aravis packages](https://github.com/INNO-MAKER/u3v-cam-imx296)
 - [INNO-MAKER shared U3V SDK for Windows](https://github.com/INNO-MAKER/u3v-cam-imx296/tree/main/InnoMaker_SDK)

@@ -40,8 +40,8 @@ img{max-width:100%;height:auto;display:block;margin:1rem auto}hr{border:0;border
 <tbody>
 <tr>
 <td>2026/11/30</td>
-<td>1.0</td>
-<td>First release</td>
+<td>1.1</td>
+<td>Added Windows SDK software description</td>
 </tr>
 </tbody>
 </table>
@@ -57,8 +57,9 @@ img{max-width:100%;height:auto;display:block;margin:1rem auto}hr{border:0;border
 <li><a href="#5-pleora-ebus-player">Pleora eBus Player</a></li>
 <li><a href="#6-key-function-operation-guide">Key Function Operation Guide</a></li>
 <li><a href="#7-aravis">Aravis</a></li>
-<li><a href="#8-packing-list">Packing List</a></li>
-<li><a href="#9-download">Download</a></li>
+<li><a href="#8-software-description">Software Description</a></li>
+<li><a href="#9-packing-list">Packing List</a></li>
+<li><a href="#10-download">Download</a></li>
 </ol>
 <h2 id="1-product-overview">1. Product Overview</h2>
 <p>The U3V-CAM-GMAX4002-C and U3V-CAM-GMAX4002-M use the Gpixel GMAX4002 global shutter sensor. The sensor has 2048 × 1200 effective pixels, a 4.0 µm pixel pitch and a 1/1.7-inch optical format. <a href="https://gpixel.com/en/pro_details_1171.html">Gpixel product specification</a></p>
@@ -684,9 +685,27 @@ sudo meson setup --wipe build
 <li>Frame Rate, Exposure, Gain</li>
 </ol>
 <hr />
-<h2 id="8-packing-list">8. Packing List</h2>
-<h2 id="9-download">9. Download</h2>
-<h3 id="91-software">9.1 Software</h3>
+<h2 id="8-software-description">8. Software Description</h2>
+<h3 id="81-inno-maker-u3v-sdk-for-windows">8.1 INNO-MAKER U3V SDK for Windows</h3>
+<p>The <a href="https://github.com/INNO-MAKER/u3v-cam-imx296/tree/main/InnoMaker_SDK">INNO-MAKER U3V SDK</a> is shared across INNO-MAKER U3V cameras. Version 2.3.2 is provided for Windows 10/11 x64 in two packages:</p>
+<table>
+<thead><tr><th>Package</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><code>u3v-sdk-2.3.2-windows-x64.zip</code></td><td>C/C++ SDK, <code>u3v_viewer.exe</code>, <code>u3v_cam.dll</code>, headers, import library and capture examples</td></tr>
+<tr><td><code>u3v-sdk-2.3.2-python-windows-x64.zip</code></td><td>Python 3.8+ <code>u3v_cam</code> package for Windows, with capture and viewer examples</td></tr>
+</tbody>
+</table>
+<p>Both packages use the same native camera library. The SDK supports camera discovery, image acquisition, ROI, exposure, gain and trigger control. Use the GMAX4002 node values in <a href="#2-ebus-player-node-map--genicam-parameters">Chapter 2</a> and the trigger information in <a href="#3-trigger--strobe-timing">Chapter 3</a> when configuring this camera.</p>
+<h3 id="82-installation-and-documentation">8.2 Installation and Documentation</h3>
+<ol>
+<li>Download and extract the package for your development environment from the <a href="https://github.com/INNO-MAKER/u3v-cam-imx296/tree/main/InnoMaker_SDK">shared SDK directory</a>.</li>
+<li>For the C/C++ package, follow <code>WINUSB_DRIVER_INSTALL.md</code> to install the bundled WinUSB driver, then launch <code>bin\u3v_viewer.exe</code> or run an example in <code>examples/</code>.</li>
+<li>For the Python package, run <code>install_deps.bat</code> in the extracted directory, then use <code>run_basic_capture.bat</code> or <code>run_viewer.bat</code>.</li>
+</ol>
+<p>See the shared SDK's <a href="https://github.com/INNO-MAKER/u3v-cam-imx296/blob/main/InnoMaker_SDK/DELIVERY_OVERVIEW.md">delivery overview</a> and <a href="https://github.com/INNO-MAKER/u3v-cam-imx296/blob/main/InnoMaker_SDK/DLL_USAGE.md">DLL usage guide</a> for the API and deployment details.</p>
+<h2 id="9-packing-list">9. Packing List</h2>
+<h2 id="10-download">10. Download</h2>
+<h3 id="101-software">10.1 Software</h3>
 <ul>
 <li><a href="https://github.com/INNO-MAKER/u3v-cam-imx296">Pleora eBUS and Aravis packages</a></li>
 <li><a href="https://github.com/INNO-MAKER/u3v-cam-imx296/tree/main/InnoMaker_SDK">INNO-MAKER shared U3V SDK for Windows</a></li>
