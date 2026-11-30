@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U3V-CAM-GMAX4002 User Manual</title>
+<style>
+:root{color-scheme:light;--ink:#18283c;--muted:#57687b;--line:#dce5ef;--blue:#12659d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#f3f6fa;color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+main{max-width:980px;margin:28px auto;padding:48px 58px 72px;background:#fff;border-radius:10px;box-shadow:0 5px 30px #18283c16}
+h1,h2,h3,h4{line-height:1.28;scroll-margin-top:20px}h1{font-size:2.25rem;margin:0 0 1rem}
+h2{font-size:1.55rem;margin:2.8rem 0 1rem;padding-bottom:.45rem;border-bottom:2px solid var(--line);color:#164b70}
+h3{font-size:1.23rem;margin:2rem 0 .7rem}h4{font-size:1.06rem;margin:1.5rem 0 .6rem}
+p,ul,ol,blockquote,table,pre{margin:.75rem 0 1rem}li+li{margin-top:.2rem}
+a{color:var(--blue);text-underline-offset:2px}a:hover{color:#0b426d}
+blockquote{margin-left:0;padding:.6rem 1rem;border-left:4px solid #4b97ca;background:#eff6fc}
+blockquote p{margin:.3rem 0}table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:.58rem .72rem;text-align:left;vertical-align:top}th{background:#eaf2f9}
+tbody tr:nth-child(even){background:#f8fafc}code{background:#eef2f7;border-radius:3px;padding:.08em .28em;font:.9em Consolas,monospace}
+pre{overflow-x:auto;background:#192b40;color:#edf5ff;border-radius:7px;padding:1rem 1.15rem}pre code{background:none;color:inherit;padding:0}
+img{max-width:100%;height:auto;display:block;margin:1rem auto}hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+@media(max-width:700px){main{margin:0;padding:25px 18px;border-radius:0}h1{font-size:1.75rem}h2{font-size:1.35rem}}
+@media print{body{background:#fff;font-size:10pt}main{max-width:none;margin:0;padding:0;box-shadow:none}h2,h3,h4{break-after:avoid}tr,img,pre{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="u3v-cam-gmax4002-user-manual">U3V-CAM-GMAX4002 User Manual</h1>
+<p><strong>USB3 Vision industrial camera with Gpixel GMAX4002 global shutter sensor</strong></p>
+<p>Models: <strong>U3V-CAM-GMAX4002-C</strong> (color) and <strong>U3V-CAM-GMAX4002-M</strong> (monochrome).</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Version</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026/11/30</td>
+<td>1.0</td>
+<td>First release</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><a href="https://www.inno-maker.com/">www.inno-maker.com</a> · <a href="https://github.com/INNO-MAKER">INNO-MAKER on GitHub</a> · sales@inno-maker.com · support@inno-maker.com</p>
+</blockquote>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-product-overview">Product Overview</a></li>
+<li><a href="#2-ebus-player-node-map--genicam-parameters">eBus Player Node Map &amp; GenICam Parameters</a></li>
+<li><a href="#3-trigger--strobe-timing">Trigger &amp; Strobe Timing</a></li>
+<li><a href="#4-hardware">Hardware</a></li>
+<li><a href="#5-pleora-ebus-player">Pleora eBus Player</a></li>
+<li><a href="#6-key-function-operation-guide">Key Function Operation Guide</a></li>
+<li><a href="#7-aravis">Aravis</a></li>
+<li><a href="#8-packing-list">Packing List</a></li>
+<li><a href="#9-download">Download</a></li>
+</ol>
+<h2 id="1-product-overview">1. Product Overview</h2>
+<p>The U3V-CAM-GMAX4002-C and U3V-CAM-GMAX4002-M use the Gpixel GMAX4002 global shutter sensor. The sensor has 2048 × 1200 effective pixels, a 4.0 µm pixel pitch and a 1/1.7-inch optical format. <a href="https://gpixel.com/en/pro_details_1171.html">Gpixel product specification</a></p>
+<h3 id="11-key-features">1.1 Key Features</h3>
+<ul>
+<li>Gpixel GMAX4002 global shutter sensor</li>
+<li>2080 × 1216 readable sensor pixels; 2048 × 1200 effective pixels</li>
+<li>Monochrome <code>Mono8</code> model and color <code>Bayer8</code> model</li>
+<li>USB3 Vision interface with GenICam controls</li>
+<li>Free running and external <code>Line1</code> trigger modes</li>
+</ul>
+<h3 id="12-specifications">1.2 Specifications</h3>
+<h4 id="sensor--imaging">Sensor &amp; Imaging</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Readable pixels</td>
+<td>2080 × 1216</td>
+</tr>
+<tr>
+<td>Effective pixels</td>
+<td>2048 × 1200</td>
+</tr>
+<tr>
+<td>Pixel pitch</td>
+<td>4.0 µm × 4.0 µm</td>
+</tr>
+<tr>
+<td>Optical format</td>
+<td>1/1.7 inch</td>
+</tr>
+<tr>
+<td>Photosensitive area</td>
+<td>8.2 mm × 4.8 mm</td>
+</tr>
+<tr>
+<td>Shutter</td>
+<td>Global</td>
+</tr>
+<tr>
+<td>Monochrome model</td>
+<td>U3V-CAM-GMAX4002-M; <code>Mono8</code></td>
+</tr>
+<tr>
+<td>Color model</td>
+<td>U3V-CAM-GMAX4002-C; <code>Bayer8</code></td>
+</tr>
+<tr>
+<td>Full-resolution frame rate</td>
+<td>55 FPS</td>
+</tr>
+</tbody>
+</table>
+<h4 id="usb3-vision--genicam-standard-features">USB3 Vision / GenICam Standard Features</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface</td>
+<td>USB3 Vision 1.0, SuperSpeed</td>
+</tr>
+<tr>
+<td>ROI control</td>
+<td><code>Width</code>, <code>Height</code>, <code>OffsetX</code>, <code>OffsetY</code></td>
+</tr>
+<tr>
+<td>Acquisition control</td>
+<td>Continuous acquisition; <code>TriggerMode</code>; <code>TriggerSelector</code>; <code>TriggerSource</code></td>
+</tr>
+<tr>
+<td>Analog gain</td>
+<td>0–15</td>
+</tr>
+<tr>
+<td>Exposure control</td>
+<td><code>ExposureMode</code>, <code>ExposureAuto</code>, <code>ExposureTime</code></td>
+</tr>
+<tr>
+<td>Device control</td>
+<td><code>DeviceTemperature</code>, <code>FindMe</code>, <code>DeviceReset</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="electrical--io">Electrical &amp; I/O</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power and data</td>
+<td>USB3 Vision connector</td>
+</tr>
+<tr>
+<td>External trigger</td>
+<td>Isolated trigger input on <code>Line1</code></td>
+</tr>
+<tr>
+<td>Strobe</td>
+<td>Output on the 6-pin I/O connector</td>
+</tr>
+</tbody>
+</table>
+<h4 id="mechanical--environmental">Mechanical &amp; Environmental</h4>
+<h4 id="software--compatibility">Software &amp; Compatibility</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera software</td>
+<td>Pleora eBUS Player; Aravis</td>
+</tr>
+<tr>
+<td>INNO-MAKER SDK</td>
+<td>Shared U3V SDK for Windows across INNO-MAKER U3V cameras</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-ebus-player-node-map--genicam-parameters">2. eBus Player Node Map &amp; GenICam Parameters</h2>
+<p>Connect the camera in eBUS Player, open <strong>Device Control</strong>, and select <strong>Guru</strong> visibility. <strong>RW</strong> means readable and writable; <strong>RO</strong> means read only; <strong>Exec</strong> means a command. Node ranges were read from a U3V-CAM-GMAX4002-M sample identified by eBUS as <code>U3V2080-55GM</code> (serial number <code>0A512E1D</code>); color format and product ratings follow the product specification.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">No.</th>
+<th>Key parameter</th>
+<th>eBUS Player path</th>
+<th>GenICam node(s)</th>
+<th>Access</th>
+<th>Range / values</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>Region of interest</td>
+<td>ImageFormatControl</td>
+<td><code>RegionSelector</code>, <code>Width</code>, <code>Height</code>, <code>OffsetX</code>, <code>OffsetY</code></td>
+<td>RW</td>
+<td><code>Region0</code>; Width 8–2080, step 8; Height 1–1212, step 1. At 2048 × 1200 ROI: OffsetX 0–32, OffsetY 0–12.</td>
+<td>One region.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Image reversal</td>
+<td>ImageFormatControl</td>
+<td><code>ReverseX</code>, <code>ReverseY</code></td>
+<td>RW</td>
+<td><code>False</code> / <code>True</code></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>Pixel format</td>
+<td>ImageFormatControl</td>
+<td><code>PixelFormat</code></td>
+<td>RW</td>
+<td>U3V-CAM-GMAX4002-M: <code>Mono8</code>; U3V-CAM-GMAX4002-C: <code>Bayer8</code></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>Analog gain</td>
+<td>AnalogControl</td>
+<td><code>GainSelector</code>, <code>GainRaw</code></td>
+<td>RW</td>
+<td>Analog gain 0–15; <code>GainRaw</code> 0–480, step 1</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>Exposure</td>
+<td>AcquisitionControl</td>
+<td><code>ExposureMode</code>, <code>ExposureAuto</code>, <code>ExposureTime</code></td>
+<td>RW</td>
+<td><code>Timed</code>; auto <code>Off</code> / <code>Once</code> / <code>Continuous</code>; <code>ExposureTime</code> 5–97,307,852 µs</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>Free running</td>
+<td>AcquisitionControl</td>
+<td><code>AcquisitionMode</code>, <code>TriggerMode</code></td>
+<td>RW</td>
+<td><code>Continuous</code>; <code>TriggerMode=Off</code></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>Software trigger</td>
+<td>AcquisitionControl</td>
+<td><code>TriggerMode</code>, <code>TriggerSelector</code>, <code>TriggerSource</code>, <code>TriggerSoftware</code></td>
+<td>RW / Exec</td>
+<td><code>On</code>; <code>FrameStart</code>; <code>Software</code>; execute <code>TriggerSoftware</code></td>
+<td>12 commands produced 12 consecutive <code>Mono8</code> frames.</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>External trigger</td>
+<td>AcquisitionControl</td>
+<td><code>TriggerMode</code>, <code>TriggerSelector</code>, <code>TriggerSource</code>, <code>TriggerActivation</code></td>
+<td>RW</td>
+<td><code>On</code>; <code>FrameStart</code>; <code>Line1</code>; <code>RisingEdge</code> / <code>FallingEdge</code></td>
+<td>Both edges produced frames at 0.5 Hz.</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>Frame rate</td>
+<td>AcquisitionControl</td>
+<td><code>ResultingFrameRate</code></td>
+<td>RO</td>
+<td>55 FPS on the tested firmware</td>
+<td>A 300-frame <code>Mono8</code> capture measured 55.4 fps.</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>Temperature</td>
+<td>DeviceControl</td>
+<td><code>DeviceTemperatureSelector</code>, <code>DeviceTemperature</code></td>
+<td>RW / RO</td>
+<td><code>Sensor</code>; °C</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>Find Me LED</td>
+<td>DeviceControl</td>
+<td><code>FindMe</code></td>
+<td>Exec</td>
+<td>Execute</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>Device reset</td>
+<td>DeviceControl</td>
+<td><code>DeviceReset</code></td>
+<td>Exec</td>
+<td>Execute</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td>Timestamp</td>
+<td>DeviceControl</td>
+<td><code>DeviceTimestamp</code>, <code>DeviceTimestampIncrement</code></td>
+<td>RO</td>
+<td>100 ns/tick</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-trigger--strobe-timing">3. Trigger &amp; Strobe Timing</h2>
+<p>Set <code>TriggerMode=On</code>, <code>TriggerSelector=FrameStart</code>, <code>TriggerSource=Line1</code>, and select the input edge with <code>TriggerActivation</code>.</p>
+<h3 id="31-trigger-signal-on-gmax4002">3.1 Trigger Signal on GMAX4002</h3>
+<h3 id="32-roi-wv1-roi-output-height">3.2 ROI WV1: ROI Output Height</h3>
+<h3 id="33-trigger-and-strobe-signals-on-device-connector">3.3 Trigger and STROBE Signals on Device Connector</h3>
+<p>A Raspberry Pi GPIO23 supplied a repeating 500 ms high / 1500 ms low signal to the <code>Line1</code> trigger input:</p>
+<pre><code class="language-bash">sudo gpioset -c gpiochip0 -t 500ms,1500ms 23=1
+</code></pre>
+<p>Connect GPIO23 to <strong>Trig+</strong> and Raspberry Pi ground to <strong>Trig−</strong>. The test used <code>Mono8</code>, 2080 × 1212 output, 2,000 µs exposure and continuous acquisition.</p>
+<table>
+<thead>
+<tr>
+<th>Trigger configuration</th>
+<th style="text-align:right">Captured frames</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FrameStart</code> / <code>Line1</code> / <code>RisingEdge</code></td>
+<td style="text-align:right">10 in a 20-second window</td>
+<td>About 0.5 fps; contiguous block IDs; no bad frame</td>
+</tr>
+<tr>
+<td><code>FrameStart</code> / <code>Line1</code> / <code>FallingEdge</code></td>
+<td style="text-align:right">10 in a 20-second window</td>
+<td>About 0.5 fps; contiguous block IDs; no bad frame</td>
+</tr>
+<tr>
+<td><code>AcquisitionStart</code> / <code>Line1</code> / <code>RisingEdge</code></td>
+<td style="text-align:right">9 in a 20-second window</td>
+<td>About 0.5 fps between received frames; contiguous block IDs; no bad frame</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-hardware">4. Hardware</h2>
+<h3 id="41-size-information">4.1 Size Information</h3>
+<h4 id="411-2d-drawing">4.1.1 2D Drawing</h4>
+<h4 id="412-mechanical-drawings">4.1.2 Mechanical Drawings</h4>
+<h3 id="42-lens">4.2 Lens</h3>
+<h4 id="421-m12-lens-default">4.2.1 M12 Lens (Default)</h4>
+<h4 id="422-cs-lens-optional">4.2.2 CS Lens (Optional)</h4>
+<h3 id="43-io-connector-pinout">4.3 I/O Connector Pinout</h3>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-016.png" alt="I/O Connector Pinout Overview" /></p>
+<h4 id="431-usb30-connector">4.3.1 USB3.0 Connector</h4>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-017.png" alt="USB3.0 Connector" /></p>
+<p><strong>Part Number:</strong> HC-ST-030-10B-L-Z-30-R</p>
+<h4 id="432-triggerstrobeio-connector">4.3.2 Trigger/Strobe/IO Connector</h4>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-018.png" alt="Trigger/Strobe/IO Connector Pinout" /></p>
+<p><strong>Onboard Connector Part Number:</strong> HR10A-7R-6P / HR10A-7R-6PB(73) / HR10A-7R-6P(73)</p>
+<table>
+<thead>
+<tr>
+<th>PIN</th>
+<th>Signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PIN1</td>
+<td>GPIO_B33, Reserve</td>
+</tr>
+<tr>
+<td>PIN2</td>
+<td>Trig +</td>
+</tr>
+<tr>
+<td>PIN3</td>
+<td>GPIO_A33, Reserve</td>
+</tr>
+<tr>
+<td>PIN4</td>
+<td>STROBE+</td>
+</tr>
+<tr>
+<td>PIN5</td>
+<td>STROBE– / GND_ISO / Trig– GND</td>
+</tr>
+<tr>
+<td>PIN6</td>
+<td>GND</td>
+</tr>
+</tbody>
+</table>
+<h4 id="433-triggerstrobeio-cable">4.3.3 Trigger/Strobe/IO Cable</h4>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-020.png" alt="Trigger/Strobe/IO Cable" /></p>
+<p><strong>Cable Part Number:</strong> 6-pin Hirose Connector Power &amp; Trigger Cable, 1M<br />
+<strong>Connector:</strong> HR10A-7P-6S</p>
+<table>
+<thead>
+<tr>
+<th>Wire Color</th>
+<th>Signal</th>
+<th>PIN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>White/Brown</td>
+<td>Trigger +</td>
+<td>PIN2</td>
+</tr>
+<tr>
+<td>Blue</td>
+<td>STROBE+</td>
+<td>PIN4</td>
+</tr>
+<tr>
+<td>Yellow</td>
+<td>STROBE– / Trigger– / GND_ISO</td>
+<td>PIN5</td>
+</tr>
+</tbody>
+</table>
+<h4 id="434-led-indicators">4.3.4 LED Indicators</h4>
+<table>
+<thead>
+<tr>
+<th>Color / State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green (solid)</td>
+<td>Power On</td>
+</tr>
+<tr>
+<td>Flashing</td>
+<td>Find Me</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-trigger-in-circuit-diagrams">4.4 Trigger IN Circuit Diagrams</h3>
+<h4 id="441-trigger-circuit-on-board-internal">4.4.1 Trigger Circuit On Board (Internal)</h4>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-021.png" alt="Trigger Circuit On Board" /></p>
+<p>For example, VCC = 12 V, Vf = 1.25 V</p>
+<p>There is a resistor on board (R4 = 200 Ω), so:</p>
+<pre><code>R_add = R1 – R4 = 537.5 – 200 = 337.5 Ω
+</code></pre>
+<h4 id="442-trigger-circuit-with-raspberry-pi-5-external-wiring">4.4.2 Trigger Circuit with Raspberry Pi 5 (External Wiring)</h4>
+<p>Raspberry Pi 5 GPIO23/GND can generate the <code>Line1</code> trigger signal.</p>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-022.png" alt="Trigger Circuit with Raspberry Pi 5" /></p>
+<p>With libgpiod 2.x, run:</p>
+<pre><code class="language-bash">sudo gpioset -c gpiochip0 -t 500ms,1500ms 23=1
+</code></pre>
+<h3 id="45-strobe-out-circuit-diagrams">4.5 Strobe Out Circuit Diagrams</h3>
+<h4 id="451-reference-outlet-circuit">4.5.1 Reference Outlet Circuit</h4>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-024.png" alt="Strobe Out Reference Circuit" /></p>
+<h4 id="452-connection-with-raspberry-pi-5">4.5.2 Connection with Raspberry Pi 5</h4>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-027.png" alt="Strobe Out Connection with Raspberry Pi 5" /></p>
+<hr />
+<h2 id="5-pleora-ebus-player">5. Pleora eBus Player</h2>
+<h3 id="51-installation-guide-on-windows">5.1 Installation Guide on Windows</h3>
+<h4 id="511-install-ebus-player">5.1.1 Install eBus Player</h4>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-031.png" alt="eBus Player Installation" /></p>
+<h4 id="512-install-drivers">5.1.2 Install Drivers</h4>
+<p>Find the eBus Driver Installation Tool from your application.</p>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-033.png" alt="eBus Driver Installation Tool" /></p>
+<p>Click <strong>Install</strong> after the following window appears:</p>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-034.png" alt="eBus Driver Install Dialog" /></p>
+<p>After the driver installs successfully, you can find the USB3 Vision device in Device Manager.</p>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-035.png" alt="Device Manager USB3 Vision Device" /></p>
+<blockquote>
+<p><strong>Note:</strong> If you still cannot find the USB3 Vision device in Device Manager, follow the steps below to install the driver manually.</p>
+</blockquote>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-036.png" alt="Manual Driver Installation Path" /></p>
+<p>The path depends on the folder where you installed your software:</p>
+<pre><code>C:\Program Files\Common Files\Pleora\eBUS SDK
+</code></pre>
+<p>or</p>
+<pre><code>XX:\XX\Common Files\Pleora\eBUS SDK
+</code></pre>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-037.png" alt="eBUS SDK Path" /></p>
+<h4 id="513-launch-ebus-player">5.1.3 Launch eBus Player</h4>
+<p>Double-click <strong>eBus Player</strong> on your desktop.</p>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-038.png" alt="Launch eBus Player" /></p>
+<h3 id="52-installation-guide-on-linux">5.2 Installation Guide on Linux</h3>
+<p>Tested with Raspberry Pi 5 OS (Debian Bookworm).</p>
+<h4 id="521-install-ebus-player">5.2.1 Install eBus Player</h4>
+<p>Download the shared repository and install the Raspberry Pi package:</p>
+<pre><code class="language-bash">git clone https://github.com/INNO-MAKER/u3v-cam-imx296.git
+cd 'u3v-cam-imx296/eBusPlayer&amp;Aravis_PI5_Linux/ebus_for_raspberry_pi5'
+sudo dpkg -i eBUS_SDK_JAI_Raspberry_Pi4_Pi5_linux-aarch64-arm-6.5.3-7155.deb
+</code></pre>
+<h4 id="522-install-qt-libraries">5.2.2 Install Qt Libraries</h4>
+<p>After the eBus SDK installs, install the required Qt libraries:</p>
+<pre><code class="language-bash">sudo apt-get update
+sudo apt-get install libqt5opengl5
+</code></pre>
+<blockquote>
+<p><strong>Remark:</strong> If you are running Trixie OS:</p>
+<pre><code class="language-bash">echo &quot;deb http://deb.debian.org/debian bookworm main&quot; | sudo tee /etc/apt/sources.list.d/bookworm.list
+sudo apt update
+sudo apt install -t bookworm libavcodec59 libavformat59 libavutil57 libswscale6 libswresample4
+</code></pre>
+<p>After installation, clean up:</p>
+<pre><code class="language-bash">sudo rm /etc/apt/sources.list.d/bookworm.list
+sudo apt update
+</code></pre>
+</blockquote>
+<h4 id="523-launch-ebus-player">5.2.3 Launch eBus Player</h4>
+<pre><code class="language-bash">cd /opt/jai/ebus_sdk/linux-aarch64-arm/bin
+sudo ./eBUSPlayerJAI
+</code></pre>
+<h3 id="53-open-u3v-cam-gmax4002-via-ebus-player">5.3 Open U3V-CAM-GMAX4002 via eBus Player</h3>
+<p>The following steps apply to both Linux and Windows.</p>
+<h4 id="531-select-device">5.3.1 Select Device</h4>
+<p>Plug the USB cable into the computer and launch eBus Player.</p>
+<p>Click <strong>Select/Connect</strong>, choose the connected camera, then click <strong>OK</strong>. The tested U3V-CAM-GMAX4002-M sample appeared as <code>U3V2080-55GM</code> with serial number <code>0A512E1D</code>.</p>
+<h4 id="532-set-mode">5.3.2 Set Mode</h4>
+<p>Click <strong>Device Control</strong>, choose <strong>Guru</strong> from Visibility.</p>
+<p><strong>DEVICE Control → Guru</strong></p>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-040.png" alt="eBus Player Guru Mode" /></p>
+<hr />
+<h2 id="6-key-function-operation-guide">6. Key Function Operation Guide</h2>
+<h3 id="61-free-running-mode">6.1 Free Running Mode</h3>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-041.png" alt="Free Running Mode" /></p>
+<ol>
+<li>Set <strong>TriggerMode</strong> to <strong>Off</strong></li>
+<li>Click <strong>Play</strong></li>
+</ol>
+<h3 id="62-software-trigger">6.2 Software Trigger</h3>
+<h4 id="621-circuit-routing">6.2.1 Circuit Routing</h4>
+<p>No external trigger wiring is required.</p>
+<h4 id="622-ebus-player-operation">6.2.2 eBus Player Operation</h4>
+<ol>
+<li>Set <strong>AcquisitionMode</strong> to <strong>Continuous</strong>.</li>
+<li>Set <strong>TriggerMode</strong> to <strong>On</strong>.</li>
+<li>Set <strong>TriggerSelector</strong> to <strong>FrameStart</strong>.</li>
+<li>Set <strong>TriggerSource</strong> to <strong>Software</strong>.</li>
+<li>Click <strong>Play</strong> to start acquisition.</li>
+</ol>
+<h4 id="623-start-software-trigger">6.2.3 Start Software Trigger</h4>
+<p>Execute <strong>TriggerSoftware</strong> once for each frame. With firmware <code>FRM2026_1013</code>, 12 commands produced 12 consecutive 2080 × 1212 <code>Mono8</code> frames, with no timeout or bad frame.</p>
+<h4 id="624-fallingedge--risingedge">6.2.4 FallingEdge / RisingEdge</h4>
+<h3 id="63-hardware-trigger">6.3 Hardware Trigger</h3>
+<h4 id="631-circuit-routing">6.3.1 Circuit Routing</h4>
+<p>Follow Chapter 4.4 &amp; 4.5 for circuit routing.</p>
+<h4 id="632-ebus-player-operation">6.3.2 eBus Player Operation</h4>
+<p><img src="https://raw.githubusercontent.com/INNO-MAKER/u3v-cam-imx296/main/docs/images/img-045.png" alt="Hardware Trigger eBus Player Setup" /></p>
+<ol>
+<li><strong>Trigger Mode:</strong> On</li>
+<li><strong>TriggerSelector:</strong> FrameStart</li>
+<li><strong>TriggerSource:</strong> Line1</li>
+<li><strong>TriggerActivation:</strong> RisingEdge or FallingEdge, matching the input signal</li>
+<li>Click <strong>Play</strong></li>
+</ol>
+<h4 id="633-run-hardware-trigger-source">6.3.3 Run Hardware Trigger Source</h4>
+<p>For the tested 0.5 Hz input, use Raspberry Pi 5 GPIO23 and libgpiod 2.x:</p>
+<pre><code class="language-bash">sudo gpioset -c gpiochip0 -t 500ms,1500ms 23=1
+</code></pre>
+<p>This holds GPIO23 high for 500 ms and low for 1500 ms, repeating until <code>Ctrl+C</code>. See Chapter 3.3 for the captured frame result.</p>
+<h4 id="634-fallingedge--risingedge">6.3.4 FallingEdge / RisingEdge</h4>
+<p>You can also select <strong>FallingEdge</strong> or <strong>RisingEdge</strong> from <strong>Trigger Activation</strong>.</p>
+<p>Refer to <a href="#3-trigger--strobe-timing">Chapter 3</a> for details.</p>
+<hr />
+<h2 id="7-aravis">7. Aravis</h2>
+<h3 id="71-about-aravis">7.1 About Aravis</h3>
+<p>Aravis is an open-source software library for industrial vision cameras. It is widely used in robotics, industrial automation, scientific imaging, and research because of its reliability, speed, and excellent GenICam compliance.</p>
+<p>Aravis is a lightweight, open-source vision library built on GLib/GObject, designed for high-performance video streaming from GenICam-compliant industrial cameras. It runs on Linux, macOS, and Windows.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Key Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core Functionality</td>
+<td>Implements GenICam standard for camera discovery, control, and image acquisition. Supports GigE Vision and USB3 Vision cameras. Works with many major brands (Basler, Allied Vision, FLIR, JAI, The Imaging Source, Dalsa, Smartek, etc.).</td>
+</tr>
+<tr>
+<td>Protocol Support</td>
+<td>Full GigE Vision 1.x and 2.x support (including GVSP packet resend and leader/trailer). USB3 Vision support. Multiple cameras can stream simultaneously on the same host.</td>
+</tr>
+<tr>
+<td>Tools &amp; Viewers</td>
+<td><strong>arv-viewer</strong>: GTK-based viewer with live display, histogram, ROI control, register inspection, and GenICam feature tree. <strong>arv-fake-camera</strong>: GigE Vision camera emulator for testing without real hardware. Command-line tools: <code>arv-tool</code>, <code>arv-register-viewer</code>, etc.</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>GStreamer plugin (<code>aravissrc</code>) for easy integration into multimedia pipelines (OpenCV, ROS, etc.). ROS 1 and ROS 2 drivers available (<code>camera_aravis</code> package). Python bindings via GObject introspection.</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Zero-copy buffer handling when possible. Highly optimized for low latency and high frame rates. Supports jumbo frames, packet size tuning, and real-time kernel optimizations.</td>
+</tr>
+<tr>
+<td>Build &amp; Dependencies</td>
+<td>Minimal dependencies: glib2, libxml2, zlib. Optional: libusb-1.0 (USB3 Vision), GTK4 (viewer), GStreamer, libnotify, etc. Can be compiled with Meson or CMake.</td>
+</tr>
+<tr>
+<td>License &amp; Community</td>
+<td>Licensed under LGPL v2.1+, allowing use in both open-source and proprietary projects. Active community; contributions (code, bug reports, camera donations) are welcome.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Official repository:</strong> https://github.com/AravisProject/aravis</p>
+<h3 id="72-aravis-install-guide">7.2 Aravis Install Guide</h3>
+<p>You can refer to the link below for the latest version. We use aravis-0.8.35 on Raspberry Pi 5 for our demo.</p>
+<p>https://aravisproject.github.io/aravis/aravis-stable/building.html#installing-aravis</p>
+<h4 id="721-download-source-code">7.2.1 Download Source Code</h4>
+<p>Download from the shared repository and extract:</p>
+<pre><code class="language-bash">git clone https://github.com/INNO-MAKER/u3v-cam-imx296.git
+cd 'u3v-cam-imx296/eBusPlayer&amp;Aravis_PI5_Linux/aravis_for_raspberry_pi5'
+tar -xf aravis-0.8.35.tar.xz
+cd aravis-0.8.35
+</code></pre>
+<p>Install dependencies before building (Raspberry Pi Trixie OS):</p>
+<pre><code class="language-bash">sudo apt install libxml2-dev
+sudo apt install libglib2.0-dev
+sudo apt install gettext
+sudo apt install gobject-introspection libgirepository1.0-dev \
+    libgtk-3-dev \
+    libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+</code></pre>
+<p>Build and install:</p>
+<pre><code class="language-bash">meson setup build
+ninja -C build
+sudo ninja -C build install
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> If you see errors during <code>meson setup build</code>:</p>
+<p><strong>(1)</strong> The build can be configured at any time using <code>meson configure</code> in the build directory. On some platforms (like Ubuntu), you may need to configure the dynamic linker (ld):</p>
+<pre><code class="language-bash">sudo ldconfig
+</code></pre>
+<p>Install dependencies on Ubuntu 20.04:</p>
+<pre><code class="language-bash">sudo apt install libxml2-dev libglib2.0-dev cmake libusb-1.0-0-dev gobject-introspection \
+    libgtk-3-dev gtk-doc-tools xsltproc libgstreamer1.0-dev \
+    libgstreamer-plugins-base1.0-dev libgstreamer-plugins-good1.0-dev \
+    libgirepository1.0-dev gettext
+</code></pre>
+<p><strong>(2)</strong> To reconfigure the build, check and install missing libraries, then re-run:</p>
+<pre><code class="language-bash">sudo meson setup --reconfigure build
+sudo meson setup --wipe build
+</code></pre>
+</blockquote>
+<h3 id="73-launch-aravis">7.3 Launch Aravis</h3>
+<p>After installation:</p>
+<pre><code class="language-bash">arv-viewer-0.8
+</code></pre>
+<h3 id="74-aravis-key-parameters">7.4 Aravis Key Parameters</h3>
+<ol>
+<li>Device Information</li>
+<li>Region Size / Resolution</li>
+<li>Save snapshot</li>
+<li>Rotate Image to the Right</li>
+<li>Flip Image Horizontally</li>
+<li>Flip Image Vertically</li>
+<li>Frame Rate, Exposure, Gain</li>
+</ol>
+<hr />
+<h2 id="8-packing-list">8. Packing List</h2>
+<h2 id="9-download">9. Download</h2>
+<h3 id="91-software">9.1 Software</h3>
+<ul>
+<li><a href="https://github.com/INNO-MAKER/u3v-cam-imx296">Pleora eBUS and Aravis packages</a></li>
+<li><a href="https://github.com/INNO-MAKER/u3v-cam-imx296/tree/main/InnoMaker_SDK">INNO-MAKER shared U3V SDK for Windows</a></li>
+<li><a href="https://gpixel.com/en/pro_details_1171.html">GMAX4002 sensor specifications</a></li>
+</ul>
+</main>
+</body>
+</html>

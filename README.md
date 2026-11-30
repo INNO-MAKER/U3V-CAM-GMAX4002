@@ -2,11 +2,11 @@
 
 **USB3 Vision industrial camera with Gpixel GMAX4002 global shutter sensor**
 
-Models: **U3V2080-55GM** (monochrome) and **U3V2080-55GC** (color).
+Models: **U3V-CAM-GMAX4002-C** (color) and **U3V-CAM-GMAX4002-M** (monochrome).
 
 | Date | Version | Description |
 |---|---|---|
-| 2026/11/13 | Draft 0.6 | Corrected product specifications, aligned chapters and verified software trigger |
+| 2026/11/30 | 1.0 | First release |
 
 > [www.inno-maker.com](https://www.inno-maker.com/) · [INNO-MAKER on GitHub](https://github.com/INNO-MAKER) · sales@inno-maker.com · support@inno-maker.com
 
@@ -24,7 +24,7 @@ Models: **U3V2080-55GM** (monochrome) and **U3V2080-55GC** (color).
 
 ## 1. Product Overview
 
-The U3V2080-55GM and U3V2080-55GC use the Gpixel GMAX4002 global shutter sensor. The sensor has 2048 × 1200 effective pixels, a 4.0 µm pixel pitch and a 1/1.7-inch optical format. [Gpixel product specification](https://gpixel.com/en/pro_details_1171.html)
+The U3V-CAM-GMAX4002-C and U3V-CAM-GMAX4002-M use the Gpixel GMAX4002 global shutter sensor. The sensor has 2048 × 1200 effective pixels, a 4.0 µm pixel pitch and a 1/1.7-inch optical format. [Gpixel product specification](https://gpixel.com/en/pro_details_1171.html)
 
 ### 1.1 Key Features
 
@@ -46,8 +46,8 @@ The U3V2080-55GM and U3V2080-55GC use the Gpixel GMAX4002 global shutter sensor.
 | Optical format | 1/1.7 inch |
 | Photosensitive area | 8.2 mm × 4.8 mm |
 | Shutter | Global |
-| Monochrome model | U3V2080-55GM; `Mono8` |
-| Color model | U3V2080-55GC; `Bayer8` |
+| Monochrome model | U3V-CAM-GMAX4002-M; `Mono8` |
+| Color model | U3V-CAM-GMAX4002-C; `Bayer8` |
 | Full-resolution frame rate | 55 FPS |
 
 #### USB3 Vision / GenICam Standard Features
@@ -76,17 +76,17 @@ The U3V2080-55GM and U3V2080-55GC use the Gpixel GMAX4002 global shutter sensor.
 | Parameter | Value |
 |---|---|
 | Camera software | Pleora eBUS Player; Aravis |
-| INNO-MAKER SDK | Shared U3V SDK for Windows, Linux, macOS and Python |
+| INNO-MAKER SDK | Shared U3V SDK for Windows across INNO-MAKER U3V cameras |
 
 ## 2. eBus Player Node Map & GenICam Parameters
 
-Connect the camera in eBUS Player, open **Device Control**, and select **Guru** visibility. **RW** means readable and writable; **RO** means read only; **Exec** means a command. Node ranges were read from the monochrome camera; color format and product ratings follow the product specification.
+Connect the camera in eBUS Player, open **Device Control**, and select **Guru** visibility. **RW** means readable and writable; **RO** means read only; **Exec** means a command. Node ranges were read from a U3V-CAM-GMAX4002-M sample identified by eBUS as `U3V2080-55GM` (serial number `0A512E1D`); color format and product ratings follow the product specification.
 
 | No. | Key parameter | eBUS Player path | GenICam node(s) | Access | Range / values | Notes |
 |---:|---|---|---|---|---|---|
 | 1 | Region of interest | ImageFormatControl | `RegionSelector`, `Width`, `Height`, `OffsetX`, `OffsetY` | RW | `Region0`; Width 8–2080, step 8; Height 1–1212, step 1. At 2048 × 1200 ROI: OffsetX 0–32, OffsetY 0–12. | One region. |
 | 2 | Image reversal | ImageFormatControl | `ReverseX`, `ReverseY` | RW | `False` / `True` |  |
-| 3 | Pixel format | ImageFormatControl | `PixelFormat` | RW | U3V2080-55GM: `Mono8`; U3V2080-55GC: `Bayer8` |  |
+| 3 | Pixel format | ImageFormatControl | `PixelFormat` | RW | U3V-CAM-GMAX4002-M: `Mono8`; U3V-CAM-GMAX4002-C: `Bayer8` |  |
 | 4 | Analog gain | AnalogControl | `GainSelector`, `GainRaw` | RW | Analog gain 0–15; `GainRaw` 0–480, step 1 |  |
 | 5 | Exposure | AcquisitionControl | `ExposureMode`, `ExposureAuto`, `ExposureTime` | RW | `Timed`; auto `Off` / `Once` / `Continuous`; `ExposureTime` 5–97,307,852 µs |  |
 | 6 | Free running | AcquisitionControl | `AcquisitionMode`, `TriggerMode` | RW | `Continuous`; `TriggerMode=Off` |  |
@@ -318,7 +318,7 @@ The following steps apply to both Linux and Windows.
 
 Plug the USB cable into the computer and launch eBus Player.
 
-Click **Select/Connect**, choose `U3V2080-55GM` or `U3V2080-55GC`, then click **OK**.
+Click **Select/Connect**, choose the connected camera, then click **OK**. The tested U3V-CAM-GMAX4002-M sample appeared as `U3V2080-55GM` with serial number `0A512E1D`.
 
 
 #### 5.3.2 Set Mode
@@ -499,5 +499,5 @@ arv-viewer-0.8
 ### 9.1 Software
 
 - [Pleora eBUS and Aravis packages](https://github.com/INNO-MAKER/u3v-cam-imx296)
-- [INNO-MAKER U3V SDK for Windows, Linux, macOS and Python](https://github.com/INNO-MAKER/u3v-cam-imx296/tree/main/InnoMaker_SDK_Support_Win_Linux_Mac_Python)
+- [INNO-MAKER shared U3V SDK for Windows](https://github.com/INNO-MAKER/u3v-cam-imx296/tree/main/InnoMaker_SDK)
 - [GMAX4002 sensor specifications](https://gpixel.com/en/pro_details_1171.html)
